@@ -2,7 +2,7 @@ import { APP_CONFIG, isGasConfigured } from './config.js';
 import { api } from './api.js';
 import { getState, updateState, resetForAnotherCard, clearAllStudentData } from './state.js';
 import { validateStudentForm, buildCampusEmail, recommendLevelByClass, escapeHtml } from './validation.js';
-import { initOrientationGuard } from './orientation.js';
+import { initOrientationGuard } from './orientation.js?v=3';
 import { mountSurnamePicker } from './surname-picker.js';
 import { mountCardEditor } from './card-editor.js';
 import { renderCardToCanvas, generateCardDataUrl } from './card-renderer.js';

@@ -62,7 +62,14 @@ export function initOrientationGuard() {
   window.addEventListener('orientationchange', () => {
     setTimeout(evaluate, 120);
     setTimeout(evaluate, 350);
+    setTimeout(evaluate, 700);
   }, { passive: true });
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(orientation: landscape)');
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', evaluate);
+    }
+  }
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', evaluate, { passive: true });
   }
