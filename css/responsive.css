@@ -78,12 +78,192 @@
   }
 }
 
-/* 虛擬鍵盤開啟時，允許內部平滑捲動避免遮擋按鈕 */
-body.keyboard-open .app-main {
+/* 虛擬鍵盤開啟時，允許整頁與內部平滑捲動避免遮擋按鈕 */
+body.keyboard-open,
+body.keyboard-open .app-shell {
+  height: auto;
+  min-height: 100dvh;
   overflow-y: auto;
+}
+
+body.keyboard-open .app-main {
+  overflow-y: visible;
+  height: auto;
 }
 
 body.keyboard-open .welcome-form-panel {
   justify-content: flex-start;
-  overflow-y: auto;
+  overflow-y: visible;
+}
+
+body.keyboard-open .app-footer {
+  position: static;
+}
+
+/* 手機橫式專用（螢幕高度較矮 ≤ 540px，且含 iPhone 動態島／瀏海安全區） */
+@media (max-height: 540px) {
+  :root {
+    --header-height: 46px;
+    --footer-height: 52px;
+  }
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .app-header {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 0.94rem;
+  }
+
+  .step-seal {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+
+  .step-connector {
+    width: 6px;
+  }
+
+  .btn-header {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+
+  .app-main {
+    flex: none;
+    height: auto;
+    overflow: visible;
+    padding: 10px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  }
+
+  .step-view.is-active {
+    height: auto;
+    min-height: 0;
+  }
+
+  .app-footer {
+    position: static;
+    height: auto;
+    min-height: var(--footer-height);
+    padding: 8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  .footer-hint {
+    font-size: 0.78rem;
+  }
+
+  .footer-actions .btn {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 0.88rem;
+  }
+
+  /* 解除內部鎖高，改為整頁自然上下捲動，避免任何按鈕被裁切 */
+  .welcome-grid,
+  .cards-layout,
+  .levels-grid,
+  .target-layout,
+  .editor-layout,
+  .preview-layout,
+  .done-layout {
+    height: auto;
+    min-height: 0;
+    align-items: start;
+  }
+
+  .target-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 12px;
+  }
+
+  .surname-panel,
+  .editor-panel-col,
+  .review-panel,
+  .welcome-form-panel,
+  .welcome-hero {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .surname-grid {
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+  }
+
+  .surname-btn {
+    min-height: 44px;
+    font-size: 1.08rem;
+  }
+
+  .surname-tabs {
+    gap: 4px;
+  }
+
+  .tab-btn {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+
+  .target-choice {
+    min-height: 58px;
+    padding: 10px 12px;
+  }
+
+  .target-choice strong {
+    font-size: 1.05rem;
+  }
+
+  .target-preview-box {
+    margin-top: 4px;
+    padding: 10px 12px;
+  }
+
+  .target-preview-text {
+    font-size: 1.08rem;
+  }
+
+  .word-options-list {
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .section-head {
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .section-head h2 {
+    font-size: 1.12rem;
+  }
+
+  .section-desc {
+    font-size: 0.8rem;
+  }
 }
