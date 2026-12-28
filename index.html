@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>羊羊得意・龍安寄福｜2027 龍安國小互動式新年賀卡平台</title>
+  <meta name="description" content="讓每一句祝福，都有自己的溫度。2027 丁未羊年龍安國小數位語文與新年賀卡學習平台。" />
+  <meta name="theme-color" content="#A5232C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="羊羊得意・龍安寄福｜LAPS Lunar New Year 2027" />
+  <meta property="og:description" content="結合新年文化、賀詞成語白話學習、書信稱謂禮儀與個人化賀卡寄送的校園互動平台。" />
+  <meta property="og:image" content="./assets/cards/backgrounds/card-01.svg" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./longan-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/card-editor.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- 強制橫式操作全螢幕遮罩 -->
+  <div id="orientationLock" class="orientation-lock" role="alertdialog" aria-modal="true" aria-labelledby="orientationLockTitle">
+    <div class="orientation-lock-frame">
+      <img src="./assets/illustrations/rotate-tablet.svg" alt="請旋轉平板至橫式方向" class="rotate-icon-anim" />
+      <h2 id="orientationLockTitle">請將平板橫放，開啟完整的新春賀卡體驗</h2>
+      <p>旋轉為橫式後將自動恢復原本頁面，已填寫的內容不會遺失。</p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- 頂部品牌與八步驟印章進度列 -->
+    <header class="app-header">
+      <div class="brand-group">
+        <img src="./longan-logo.png" alt="龍安國小標誌（占位圖）" class="brand-logo" />
+        <div class="brand-title-wrap">
+          <span class="brand-title" id="brandSiteName">羊羊得意・龍安寄福</span>
+          <span class="brand-sub">LAPS Lunar New Year 2027｜丁未羊年</span>
+        </div>
+      </div>
+
+      <nav class="step-ribbon" id="stepRibbon" aria-label="賀卡製作步驟"></nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnOpenKnowledge" aria-haspopup="dialog">新春知識小卡</button>
+        <button type="button" class="btn-header" id="btnSwitchStudent">更換學生</button>
+      </div>
+    </header>
+
+    <!-- 尚未填入 GAS URL 或維護時之明確提醒橫幅 -->
+    <div id="modeBanner" class="mode-banner is-hidden" role="status"></div>
+
+    <!-- 主內容區：八大步驟 -->
+    <main class="app-main" id="appMain">
+      <!-- STEP 01｜新春迎賓與學生登入 -->
+      <section class="step-view is-active" data-step="1" aria-label="步驟一：新春迎賓與學生登入">
+        <div class="welcome-grid">
+          <div class="welcome-hero">
+            <span class="hero-eyebrow">2027 丁未羊年・龍安新春郵局</span>
+            <h1 class="hero-title">羊羊得意<br />龍安寄福</h1>
+            <p class="hero-slogan">讓每一句祝福，都有自己的溫度。</p>
+            <img src="./assets/illustrations/hero-ram.svg" alt="丁未羊年主視覺插畫" class="hero-art" />
+            <p class="form-note">透過挑選適合對象的新年賀詞、理解成語寓意與書信稱謂，親手完成一張只寄到自己校園信箱的新春賀卡。</p>
+          </div>
+
+          <div class="welcome-form-panel scroll-area">
+            <h2 style="font-size:1.35rem; color:var(--color-palace-red-dark); margin-bottom:6px;">填寫創作者資料</h2>
+            <p class="form-note" style="margin-bottom:14px;">
+              <span class="verify-badge" id="rosterModeBadge">格式驗證模式</span>
+              僅用於卡片署名與寄送至本人校園信箱
+            </p>
+
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label>班級（先點選年級，再點選班別）<span class="field-req">必選</span></label>
+                <input type="hidden" id="inputClass" value="" />
+                <div class="chip-picker-group" id="gradePicker" role="radiogroup" aria-label="選擇年級"></div>
+                <div class="chip-picker-group class-grid" id="classPicker" role="radiogroup" aria-label="選擇班別"></div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="inputSeat">座號 <span class="field-req">必填</span></label>
+                  <input id="inputSeat" class="input" type="text" inputmode="numeric" maxlength="2" placeholder="例如：8" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="inputName">學生姓名 <span class="field-req">必填</span></label>
+                  <input id="inputName" class="input" type="text" maxlength="16" placeholder="請輸入真實姓名" autocomplete="off" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputStudentId" id="studentIdLabel">學號／編號（自動組合校園信箱）<span class="field-req">必填</span></label>
+                <div class="email-composer">
+                  <select id="emailPrefix" class="email-prefix-select" aria-label="信箱前綴">
+                    <option value="laps" selected>laps</option>
+                    <option value="ta">ta</option>
+                  </select>
+                  <input id="inputStudentId" type="text" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數字" autocomplete="off" required aria-label="學號或教師測試編號數字" />
+                  <span class="email-affix" id="emailDomain">@student.laps.tyc.edu.tw</span>
+                </div>
+                <small class="form-note" id="studentEmailPreview">預設為學生 laps＋6 位數字；教師測試可切換為 ta＋4 位數字</small>
+              </div>
+
+              <div class="form-error" id="loginError" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;" id="btnLoginSubmit">
+                開啟新春賀卡創作 →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 02｜選擇賀卡背景 -->
+      <section class="step-view" data-step="2" aria-label="步驟二：選擇賀卡背景">
+        <div class="section-head">
+          <h2>選擇賀卡背景</h2>
+          <span class="section-desc">點選右側縮圖即可立即放大預覽六款 4:3 羊年設計</span>
+        </div>
+        <div class="cards-layout">
+          <div class="card-stage">
+            <div class="card-stage-frame">
+              <img id="stageCardImg" src="./assets/cards/backgrounds/card-01.svg" alt="已選擇的賀卡背景預覽" />
+            </div>
+            <div class="card-stage-caption">
+              <strong id="stageCardName" style="font-family:var(--font-serif); font-size:1.18rem; color:var(--color-palace-red-dark);">三羊開泰</strong>
+              <span id="stageCardSub" class="section-desc">經典紅金剪紙風</span>
+            </div>
+          </div>
+          <div class="card-thumbs-grid scroll-area" id="cardThumbsGrid" role="listbox" aria-label="賀卡背景清單"></div>
+        </div>
+      </section>
+
+      <!-- STEP 03｜選擇學習難度 -->
+      <section class="step-view" data-step="3" aria-label="步驟三：選擇學習難度">
+        <div class="section-head">
+          <h2>選擇學習難度</h2>
+          <span class="section-desc" id="levelRecommendHint">已依你的班級自動推薦難度，也可以依自己的閱讀程度調整。</span>
+        </div>
+        <div class="levels-grid" id="levelsGrid" role="radiogroup" aria-label="學習難度選項"></div>
+      </section>
+
+      <!-- STEP 04｜選擇祝福對象與百家姓 -->
+      <section class="step-view" data-step="4" aria-label="步驟四：選擇祝福對象與姓氏">
+        <div class="section-head">
+          <h2>選擇祝福對象與姓氏</h2>
+          <span class="section-desc">這裡的對象僅用於賀卡稱謂，電子郵件仍會寄到你自己的校園信箱。</span>
+        </div>
+        <div class="target-layout">
+          <div class="target-side">
+            <button type="button" class="target-choice" data-target="TEACHER">
+              <strong>老師</strong>
+              <span>學習感恩師澤、教學與健康祝福</span>
+            </button>
+            <button type="button" class="target-choice" data-target="CLASSMATE">
+              <strong>同學</strong>
+              <span>學習學業進步、友情與新年祝福</span>
+            </button>
+            <div class="target-preview-box">
+              <div class="target-preview-label">自動組合稱謂</div>
+              <div class="target-preview-text" id="targetGreetingPreview">請選擇對象與姓氏</div>
+            </div>
+          </div>
+          <div class="surname-panel" id="surnamePanel"></div>
+        </div>
+      </section>
+
+      <!-- STEP 05｜互動式賀卡創作 -->
+      <section class="step-view" data-step="5" aria-label="步驟五：互動式賀卡創作">
+        <div class="editor-layout">
+          <div class="editor-canvas-col">
+            <div class="editor-toolbar">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-family:var(--font-serif); font-weight:700; color:var(--color-palace-red-dark);">點選虛線格子填入賀詞</span>
+                <div id="templatePicker" class="template-picker" role="radiogroup" aria-label="選擇賀卡句型"></div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="btn-icon-sm" id="btnSwitchCardInEditor">換背景</button>
+              </div>
+            </div>
+            <div class="editor-card-wrapper">
+              <div class="live-card" id="liveCard">
+                <img class="live-card-bg" id="liveCardBg" src="./assets/cards/backgrounds/card-01.svg" alt="賀卡背景" />
+                <div class="live-card-safe" id="liveCardSafe"></div>
+                <div class="live-signature" id="liveSignature"></div>
+                <div class="live-date" id="liveDate"></div>
+                <div class="live-seal" id="liveSeal">龍安<br />寄福</div>
+              </div>
+            </div>
+            <div class="overflow-warning" id="overflowWarning" role="alert">文字接近或超出安全區域，請縮短自由書寫或選擇較短賀詞。</div>
+          </div>
+
+          <aside class="editor-panel-col" id="editorPanel" aria-label="賀詞選擇與學習面板"></aside>
+        </div>
+      </section>
+
+      <!-- STEP 06｜賀卡預覽確認 -->
+      <section class="step-view" data-step="6" aria-label="步驟六：賀卡預覽確認">
+        <div class="section-head">
+          <h2>賀卡預覽確認</h2>
+          <span class="section-desc">確認稱謂、賀詞與署名都正確無誤，即可封存並寄送到你的校園信箱。</span>
+        </div>
+        <div class="preview-layout">
+          <div class="card-stage">
+            <div class="card-stage-frame">
+              <canvas id="previewCanvas" width="1600" height="1200" style="width:100%; height:100%; display:block;" aria-label="高解析賀卡預覽"></canvas>
+            </div>
+          </div>
+          <div class="review-panel scroll-area">
+            <h3 style="color:var(--color-palace-red-dark); font-size:1.15rem;">封存前檢查清單</h3>
+            <div id="previewMetaSummary" style="display:flex; flex-direction:column; gap:8px; font-size:0.9rem;"></div>
+            <div class="form-note" style="padding:10px; background:var(--color-pine-soft); border-radius:4px; color:var(--color-pine);">
+              實際寄送收件人：<strong id="previewRecipientEmail"></strong><br />
+              （卡片上的對象只是祝福稱謂，請收到信後再下載或轉寄給老師或同學！）
+            </div>
+            <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn btn-secondary" id="btnPreviewDownload">先下載一份 PNG 試看</button>
+              <button type="button" class="btn btn-primary" id="btnConfirmSend">確認完成並封存寄送 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 07｜賀卡封存與寄送 -->
+      <section class="step-view" data-step="7" aria-label="步驟七：賀卡封存與寄送">
+        <div class="submit-stage">
+          <div class="spinner" aria-hidden="true" id="submitSpinner"></div>
+          <h2 id="submitStageTitle" style="font-size:1.6rem; color:var(--color-palace-red-dark);">正在封存你的羊年祝福⋯</h2>
+          <p id="submitStageDesc" class="section-desc">請稍候，不要關閉頁面或重複點擊。</p>
+          <div class="status-lamps" style="width:min(520px, 100%);" id="submittingLamps"></div>
+        </div>
+      </section>
+
+      <!-- STEP 08｜完成畫面 -->
+      <section class="step-view" data-step="8" aria-label="步驟八：完成與賀詞學習回顧">
+        <div class="done-layout">
+          <div class="card-stage">
+            <div class="card-stage-frame">
+              <img id="doneCardImg" alt="已完成的新春賀卡" />
+            </div>
+            <div class="card-stage-caption">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img src="./assets/illustrations/seal-done.svg" alt="寄福完成印章" class="done-seal-img" />
+                <div>
+                  <strong style="font-family:var(--font-serif); font-size:1.15rem; color:var(--color-palace-red-dark);">祝福已經準備完成</strong>
+                  <div class="form-note" id="doneSubmissionTag"></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btnDownloadFinal">下載賀卡 PNG</button>
+                <button type="button" class="btn btn-gold" id="btnCreateAnother">再製作一張</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-panel scroll-area">
+            <h3 style="color:var(--color-palace-red-dark); font-size:1.12rem;">處理狀態</h3>
+            <div class="status-lamps" id="doneLamps"></div>
+            <div class="form-error" id="doneErrorMsg" role="alert" style="min-height:0;"></div>
+            <div id="doneRetryBox" style="display:none; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="btnRefreshStatus" style="min-height:42px;">重新查詢狀態</button>
+              <button type="button" class="btn btn-pine" id="btnRetrySubmit" style="min-height:42px;">安全重試</button>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--color-border); width:100%;" />
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <h3 style="color:var(--color-palace-red-dark); font-size:1.08rem;">本次賀詞學習回顧</h3>
+              <span class="verify-badge" id="doneWordCountBadge">共 0 則</span>
+            </div>
+            <div id="doneReviewList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <p class="form-note">※ 本區僅回顧你本次創作使用過的賀詞，不會建立個人收藏簿或排名。</p>
+            <button type="button" class="btn btn-secondary" id="btnOpenKnowledgeDone" style="margin-top:auto;">閱讀新春文化知識小卡</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部導覽列 -->
+    <footer class="app-footer" id="appFooter">
+      <div class="footer-hint" id="footerHint">歡迎來到 2027 丁未羊年龍安新春賀卡平台。</div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-secondary" id="btnPrevStep" style="display:none;">← 上一步</button>
+        <button type="button" class="btn btn-primary" id="btnNextStep" style="display:none;">下一步 →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 新春知識小卡側抽屜 -->
+  <div class="drawer-backdrop" id="knowledgeDrawer" role="dialog" aria-modal="true" aria-labelledby="knowledgeDrawerTitle">
+    <div class="knowledge-drawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <h3 id="knowledgeDrawerTitle" style="color:var(--color-palace-red-dark); font-size:1.25rem;">新春文化知識小卡</h3>
+        <button type="button" class="btn btn-secondary" id="btnCloseKnowledge" style="min-height:40px; padding:0 14px;">關閉</button>
+      </div>
+      <p class="form-note" style="margin-bottom:10px;">點選朗讀即可聽故事，不需要作答也不會影響製作賀卡。</p>
+      <div class="scroll-area" id="knowledgeList" style="flex:1; padding-right:4px;"></div>
+    </div>
+  </div>
+
+  <!-- 通用對話框（更換學生 / Safari 儲存圖片備案） -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <!-- 通知訊息 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
