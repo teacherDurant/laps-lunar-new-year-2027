@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <rect x="14" y="14" width="152" height="152" rx="16" fill="#A5232C" stroke="#D1AA62" stroke-width="4"/>
+  <rect x="26" y="26" width="128" height="128" rx="10" fill="none" stroke="#F7EFDF" stroke-width="2" opacity="0.85"/>
+  <text x="90" y="84" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="44" font-weight="700" fill="#F7EFDF" letter-spacing="6">寄福</text>
+  <text x="90" y="134" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="44" font-weight="700" fill="#F7EFDF" letter-spacing="6">完成</text>
+</svg>

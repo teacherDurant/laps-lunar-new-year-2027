@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+      <defs>
+        
+  <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.045 0" in="noise" result="tinted"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="tinted"/>
+  </filter>
+
+        <radialGradient id="redGlow" cx="72%" cy="46%" r="65%">
+          <stop offset="0%" stop-color="#BC2F39"/>
+          <stop offset="100%" stop-color="#8B1B23"/>
+        </radialGradient>
+        <pattern id="lattice" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M40,0 L80,40 L40,80 L0,40 Z" fill="none" stroke="#D1AA62" stroke-width="1" opacity="0.1"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="1200" fill="url(#redGlow)"/>
+      <rect width="1600" height="1200" fill="url(#lattice)"/>
+      <rect width="1600" height="1200" filter="url(#paperNoise)" fill="transparent"/>
+      <!-- Warm Xuan paper inset safe zone -->
+      <rect x="88" y="102" width="905" height="996" rx="10" fill="#F7EFDF" fill-opacity="0.96" stroke="#D1AA62" stroke-width="4"/>
+      <rect x="104" y="118" width="873" height="964" rx="6" fill="none" stroke="#D1AA62" stroke-width="1.5" opacity="0.65"/>
+      <!-- Outer gold frame -->
+      <rect x="34" y="34" width="1532" height="1132" fill="none" stroke="#D1AA62" stroke-width="4"/>
+      
+  <g stroke="#D1AA62" stroke-width="2.5" fill="none" opacity="0.85">
+    <path d="M52,92 L52,52 L92,52 M66,92 L66,66 L92,66"/>
+    <path d="M1548,92 L1548,52 L1508,52 M1534,92 L1534,66 L1508,66"/>
+    <path d="M52,1108 L52,1148 L92,1148 M66,1108 L66,1134 L92,1134"/>
+    <path d="M1548,1108 L1548,1148 L1508,1148 M1534,1108 L1534,1134 L1508,1134"/>
+  </g>
+
+      <!-- Right side golden medallion & paper-cut ram -->
+      <circle cx="1285" cy="590" r="228" fill="#D1AA62" fill-opacity="0.16" stroke="#D1AA62" stroke-width="3"/>
+      <circle cx="1285" cy="590" r="198" fill="none" stroke="#D1AA62" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.75"/>
+      
+  <g transform="translate(1055,290) scale(1.05)" fill="none" stroke="#D1AA62" stroke-width="3" stroke-linecap="round" opacity="0.42">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+      
+  <g transform="translate(1320,825) scale(0.9)" fill="none" stroke="#D1AA62" stroke-width="3" stroke-linecap="round" opacity="0.42">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+      
+  <g transform="translate(1560,260) scale(-0.95,0.95)">
+    <path d="M0,0 C80,-30 140,-90 220,-130 C270,-155 320,-165 370,-210" fill="none" stroke="#4A181B" stroke-width="6" stroke-linecap="round"/>
+    <path d="M135,-82 C165,-135 205,-175 260,-205" fill="none" stroke="#4A181B" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M220,-130 C255,-110 295,-112 330,-90" fill="none" stroke="#4A181B" stroke-width="3" stroke-linecap="round"/>
+    
+      <g transform="translate(150,-90)">
+        <circle cx="0" cy="-9.1" r="7.28" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="8.68" cy="-2.8000000000000003" r="7.28" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="5.32" cy="7.5600000000000005" r="7.28" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-5.32" cy="7.5600000000000005" r="7.28" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-8.68" cy="-2.8000000000000003" r="7.28" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="3.9200000000000004" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(195,-145)">
+        <circle cx="0" cy="-10.4" r="8.32" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="9.92" cy="-3.2" r="8.32" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="6.08" cy="8.64" r="8.32" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-6.08" cy="8.64" r="8.32" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-9.92" cy="-3.2" r="8.32" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="4.48" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(248,-198)">
+        <circle cx="0" cy="-7.800000000000001" r="6.24" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="7.4399999999999995" cy="-2.4000000000000004" r="6.24" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="4.5600000000000005" cy="6.48" r="6.24" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-4.5600000000000005" cy="6.48" r="6.24" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-7.4399999999999995" cy="-2.4000000000000004" r="6.24" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="3.3600000000000003" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(295,-158)">
+        <circle cx="0" cy="-11.700000000000001" r="9.36" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="11.16" cy="-3.6" r="9.36" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="6.84" cy="9.72" r="9.36" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-6.84" cy="9.72" r="9.36" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-11.16" cy="-3.6" r="9.36" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="5.040000000000001" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(340,-185)">
+        <circle cx="0" cy="-8.450000000000001" r="6.76" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="8.06" cy="-2.6" r="6.76" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="4.94" cy="7.0200000000000005" r="6.76" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-4.94" cy="7.0200000000000005" r="6.76" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-8.06" cy="-2.6" r="6.76" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="3.6400000000000006" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(318,-96)">
+        <circle cx="0" cy="-7.15" r="5.720000000000001" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="6.82" cy="-2.2" r="5.720000000000001" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="4.18" cy="5.94" r="5.720000000000001" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-4.18" cy="5.94" r="5.720000000000001" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-6.82" cy="-2.2" r="5.720000000000001" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="3.08" fill="#D1AA62"/>
+      </g>
+    
+      <g transform="translate(272,-120)">
+        <circle cx="0" cy="-5.8500000000000005" r="4.68" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="5.58" cy="-1.8" r="4.68" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="3.42" cy="4.86" r="4.68" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-3.42" cy="4.86" r="4.68" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="-5.58" cy="-1.8" r="4.68" fill="#F7EFDF" opacity="0.92"/>
+        <circle cx="0" cy="0" r="2.5200000000000005" fill="#D1AA62"/>
+      </g>
+    
+  </g>
+
+      
+  <g transform="translate(1285,615) scale(0.92)">
+    <!-- Elegant curled horns -->
+    <path d="M-28,-128 C-78,-156 -110,-112 -82,-72 C-66,-50 -44,-64 -52,-82" fill="none" stroke="#D1AA62" stroke-width="14" stroke-linecap="round"/>
+    <path d="M28,-128 C78,-156 110,-112 82,-72 C66,-50 44,-64 52,-82" fill="none" stroke="#D1AA62" stroke-width="14" stroke-linecap="round"/>
+    <!-- Body cloud fleece -->
+    <path d="M-120,40 C-150,20 -150,-35 -112,-58 C-98,-92 -42,-102 -8,-84 C32,-106 88,-96 112,-58 C148,-40 158,18 126,48 C134,88 94,122 50,114 C24,132 -28,132 -54,112 C-98,122 -136,84 -120,40 Z" fill="#F7EFDF" stroke="#D1AA62" stroke-width="6"/>
+    <!-- Decorative swirl cutouts -->
+    <path d="M-66,22 C-82,10 -76,-18 -54,-18 C-34,-18 -26,2 -38,16" fill="none" stroke="#A5232C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40,42 C24,30 30,2 52,2 C72,2 80,22 68,36" fill="none" stroke="#A5232C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-20,66 C-10,50 18,52 20,72" fill="none" stroke="#A5232C" stroke-width="6" stroke-linecap="round"/>
+    <!-- Face -->
+    <ellipse cx="0" cy="-98" rx="46" ry="38" fill="#F7EFDF" stroke="#D1AA62" stroke-width="5"/>
+    <circle cx="-18" cy="-102" r="5" fill="#D1AA62"/>
+    <circle cx="18" cy="-102" r="5" fill="#D1AA62"/>
+    <path d="M-9,-86 Q0,-76 9,-86" fill="none" stroke="#D1AA62" stroke-width="4" stroke-linecap="round"/>
+    <!-- Legs -->
+    <rect x="-78" y="108" width="22" height="58" rx="10" fill="#D1AA62"/>
+    <rect x="-24" y="114" width="22" height="52" rx="10" fill="#D1AA62"/>
+    <rect x="26" y="112" width="22" height="54" rx="10" fill="#D1AA62"/>
+    <rect x="74" y="104" width="22" height="58" rx="10" fill="#D1AA62"/>
+    <!-- Subtle ground line -->
+    <ellipse cx="0" cy="176" rx="145" ry="12" fill="#A5232C" opacity="0.22"/>
+  </g>
+
+      <!-- Top right year ribbon -->
+      <g transform="translate(1285,180)">
+        <rect x="-112" y="-30" width="224" height="60" rx="4" fill="#A5232C" stroke="#D1AA62" stroke-width="2.5"/>
+        <text x="0" y="10" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="30" fill="#F7EFDF" letter-spacing="6">丁未羊年</text>
+      </g>
+      <text x="1285" y="965" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="52" fill="#F3DEB0" letter-spacing="14">三羊開泰</text>
+      <text x="1285" y="1015" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="22" fill="#F7EFDF" opacity="0.7" letter-spacing="6">新春賀歲・龍安寄福</text>
+    </svg>

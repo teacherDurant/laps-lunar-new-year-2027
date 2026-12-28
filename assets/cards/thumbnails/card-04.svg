@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="480" height="360">
+      <defs>
+        
+  <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.045 0" in="noise" result="tinted"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="tinted"/>
+  </filter>
+
+        <radialGradient id="pineGlow" cx="68%" cy="48%" r="72%">
+          <stop offset="0%" stop-color="#2E5145"/>
+          <stop offset="100%" stop-color="#192D26"/>
+        </radialGradient>
+        <pattern id="goldGrid" width="96" height="96" patternUnits="userSpaceOnUse">
+          <circle cx="48" cy="48" r="22" fill="none" stroke="#D1AA62" stroke-width="0.8" opacity="0.1"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="1200" fill="url(#pineGlow)"/>
+      <rect width="1600" height="1200" fill="url(#goldGrid)"/>
+      <rect width="1600" height="1200" filter="url(#paperNoise)" fill="transparent"/>
+      <!-- Double gold luxury border -->
+      <rect x="40" y="40" width="1520" height="1120" fill="none" stroke="#D1AA62" stroke-width="3.5"/>
+      <rect x="56" y="56" width="1488" height="1088" fill="none" stroke="#D1AA62" stroke-width="1.2" opacity="0.65"/>
+      
+  <g stroke="#D1AA62" stroke-width="2.5" fill="none" opacity="0.85">
+    <path d="M52,92 L52,52 L92,52 M66,92 L66,66 L92,66"/>
+    <path d="M1548,92 L1548,52 L1508,52 M1534,92 L1534,66 L1508,66"/>
+    <path d="M52,1108 L52,1148 L92,1148 M66,1108 L66,1134 L92,1134"/>
+    <path d="M1548,1108 L1548,1148 L1508,1148 M1534,1108 L1534,1134 L1508,1134"/>
+  </g>
+
+      <!-- Subtle vertical divider between text and motif -->
+      <line x1="1038" y1="150" x2="1038" y2="1050" stroke="#D1AA62" stroke-width="1.4" opacity="0.45"/>
+      <!-- Gold line-art medallion -->
+      <circle cx="1300" cy="590" r="210" fill="none" stroke="#D1AA62" stroke-width="2.5" opacity="0.85"/>
+      <circle cx="1300" cy="590" r="185" fill="none" stroke="#D1AA62" stroke-width="1" stroke-dasharray="6 8" opacity="0.55"/>
+      
+  <g transform="translate(1300,615) scale(0.82)">
+    <!-- Elegant curled horns -->
+    <path d="M-28,-128 C-78,-156 -110,-112 -82,-72 C-66,-50 -44,-64 -52,-82" fill="none" stroke="#D1AA62" stroke-width="14" stroke-linecap="round"/>
+    <path d="M28,-128 C78,-156 110,-112 82,-72 C66,-50 44,-64 52,-82" fill="none" stroke="#D1AA62" stroke-width="14" stroke-linecap="round"/>
+    <!-- Body cloud fleece -->
+    <path d="M-120,40 C-150,20 -150,-35 -112,-58 C-98,-92 -42,-102 -8,-84 C32,-106 88,-96 112,-58 C148,-40 158,18 126,48 C134,88 94,122 50,114 C24,132 -28,132 -54,112 C-98,122 -136,84 -120,40 Z" fill="none" stroke="#D1AA62" stroke-width="6"/>
+    <!-- Decorative swirl cutouts -->
+    <path d="M-66,22 C-82,10 -76,-18 -54,-18 C-34,-18 -26,2 -38,16" fill="none" stroke="#E8CB88" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40,42 C24,30 30,2 52,2 C72,2 80,22 68,36" fill="none" stroke="#E8CB88" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-20,66 C-10,50 18,52 20,72" fill="none" stroke="#E8CB88" stroke-width="6" stroke-linecap="round"/>
+    <!-- Face -->
+    <ellipse cx="0" cy="-98" rx="46" ry="38" fill="none" stroke="#D1AA62" stroke-width="5"/>
+    <circle cx="-18" cy="-102" r="5" fill="#D1AA62"/>
+    <circle cx="18" cy="-102" r="5" fill="#D1AA62"/>
+    <path d="M-9,-86 Q0,-76 9,-86" fill="none" stroke="#D1AA62" stroke-width="4" stroke-linecap="round"/>
+    <!-- Legs -->
+    <rect x="-78" y="108" width="22" height="58" rx="10" fill="#D1AA62"/>
+    <rect x="-24" y="114" width="22" height="52" rx="10" fill="#D1AA62"/>
+    <rect x="26" y="112" width="22" height="54" rx="10" fill="#D1AA62"/>
+    <rect x="74" y="104" width="22" height="58" rx="10" fill="#D1AA62"/>
+    <!-- Subtle ground line -->
+    <ellipse cx="0" cy="176" rx="145" ry="12" fill="#E8CB88" opacity="0.22"/>
+  </g>
+
+      
+  <g transform="translate(1090,290) scale(0.9)" fill="none" stroke="#D1AA62" stroke-width="3" stroke-linecap="round" opacity="0.35">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+      
+  <g transform="translate(1320,815) scale(0.8)" fill="none" stroke="#D1AA62" stroke-width="3" stroke-linecap="round" opacity="0.35">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+      <g transform="translate(1300,190)">
+        <rect x="-94" y="-26" width="188" height="52" fill="none" stroke="#D1AA62" stroke-width="2"/>
+        <text x="0" y="9" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="26" fill="#D1AA62" letter-spacing="8">二〇二七</text>
+      </g>
+      <text x="1300" y="948" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="48" fill="#E8CB88" letter-spacing="12">金羊納福</text>
+      <text x="1300" y="998" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="20" fill="#F7EFDF" opacity="0.65" letter-spacing="6">龍安國小・歲朝雅集</text>
+    </svg>

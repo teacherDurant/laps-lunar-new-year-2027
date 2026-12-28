@@ -1,0 +1,53 @@
+/* 羊羊得意・龍安寄福 — 品牌設計系統變數 */
+:root {
+  /* 品牌主色 */
+  --color-palace-red: #A5232C;
+  --color-palace-red-dark: #841A22;
+  --color-palace-red-soft: #F3DFE0;
+  --color-gold: #D1AA62;
+  --color-gold-light: #EAD5A8;
+  --color-gold-dark: #9C7838;
+  --color-paper: #F7EFDF;
+  --color-paper-light: #FCF8F0;
+  --color-paper-deep: #ECE0C9;
+  --color-pine: #243F36;
+  --color-pine-soft: #E1EAE6;
+  --color-ink: #302723;
+  --color-ink-muted: #6A5D55;
+  --color-border: rgba(209, 170, 98, 0.48);
+  --color-border-strong: rgba(165, 35, 44, 0.45);
+
+  /* 狀態燈號（兼顧色覺友善） */
+  --status-ok: #1F6F4A;
+  --status-ok-bg: #E3F3EA;
+  --status-warn: #A86B0A;
+  --status-warn-bg: #FCF0D6;
+  --status-error: #A5232C;
+  --status-error-bg: #F9E3E5;
+  --status-idle: #6F655E;
+  --status-idle-bg: #ECE7E2;
+
+  /* 字體 */
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-zhuyin: "Bpmf Zihi Only", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  /* 尺寸與觸控規範 */
+  --touch-min: 48px;
+  --header-height: 64px;
+  --footer-height: 68px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 陰影與層級 */
+  --shadow-paper: 0 8px 28px rgba(48, 39, 35, 0.08), 0 1px 4px rgba(48, 39, 35, 0.06);
+  --shadow-card: 0 14px 36px rgba(48, 39, 35, 0.14);
+  --shadow-seal: 0 4px 12px rgba(165, 35, 44, 0.25);
+
+  --z-base: 1;
+  --z-header: 20;
+  --z-drawer: 40;
+  --z-modal: 60;
+  --z-orientation: 999;
+}

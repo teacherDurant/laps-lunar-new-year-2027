@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <circle cx="300" cy="250" r="205" fill="#A5232C" fill-opacity="0.08" stroke="#D1AA62" stroke-width="2.5"/>
+  <circle cx="300" cy="250" r="180" fill="none" stroke="#D1AA62" stroke-width="1.2" stroke-dasharray="8 8"/>
+  
+  <g transform="translate(70,120) scale(0.72)" fill="none" stroke="#D1AA62" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+  
+  <g transform="translate(420,310) scale(0.65)" fill="none" stroke="#A5232C" stroke-width="3" stroke-linecap="round" opacity="0.25">
+    <path d="M0,40 C0,18 22,12 36,24 C46,0 84,-2 96,20 C114,14 134,26 130,44 C126,56 108,58 92,56 L18,56 C6,56 0,49 0,40 Z"/>
+    <path d="M36,24 C42,32 34,42 24,38"/>
+    <path d="M96,20 C88,28 96,40 108,36"/>
+  </g>
+
+  
+  <g transform="translate(300,265) scale(0.92)">
+    <!-- Elegant curled horns -->
+    <path d="M-28,-128 C-78,-156 -110,-112 -82,-72 C-66,-50 -44,-64 -52,-82" fill="none" stroke="#A5232C" stroke-width="14" stroke-linecap="round"/>
+    <path d="M28,-128 C78,-156 110,-112 82,-72 C66,-50 44,-64 52,-82" fill="none" stroke="#A5232C" stroke-width="14" stroke-linecap="round"/>
+    <!-- Body cloud fleece -->
+    <path d="M-120,40 C-150,20 -150,-35 -112,-58 C-98,-92 -42,-102 -8,-84 C32,-106 88,-96 112,-58 C148,-40 158,18 126,48 C134,88 94,122 50,114 C24,132 -28,132 -54,112 C-98,122 -136,84 -120,40 Z" fill="#F7EFDF" stroke="#A5232C" stroke-width="6"/>
+    <!-- Decorative swirl cutouts -->
+    <path d="M-66,22 C-82,10 -76,-18 -54,-18 C-34,-18 -26,2 -38,16" fill="none" stroke="#D1AA62" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40,42 C24,30 30,2 52,2 C72,2 80,22 68,36" fill="none" stroke="#D1AA62" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-20,66 C-10,50 18,52 20,72" fill="none" stroke="#D1AA62" stroke-width="6" stroke-linecap="round"/>
+    <!-- Face -->
+    <ellipse cx="0" cy="-98" rx="46" ry="38" fill="#F7EFDF" stroke="#A5232C" stroke-width="5"/>
+    <circle cx="-18" cy="-102" r="5" fill="#A5232C"/>
+    <circle cx="18" cy="-102" r="5" fill="#A5232C"/>
+    <path d="M-9,-86 Q0,-76 9,-86" fill="none" stroke="#A5232C" stroke-width="4" stroke-linecap="round"/>
+    <!-- Legs -->
+    <rect x="-78" y="108" width="22" height="58" rx="10" fill="#A5232C"/>
+    <rect x="-24" y="114" width="22" height="52" rx="10" fill="#A5232C"/>
+    <rect x="26" y="112" width="22" height="54" rx="10" fill="#A5232C"/>
+    <rect x="74" y="104" width="22" height="58" rx="10" fill="#A5232C"/>
+    <!-- Subtle ground line -->
+    <ellipse cx="0" cy="176" rx="145" ry="12" fill="#D1AA62" opacity="0.22"/>
+  </g>
+
+</svg>

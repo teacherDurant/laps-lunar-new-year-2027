@@ -1,0 +1,89 @@
+/* 4:3 / 16:10 / 16:9 橫式平板與桌機適配 */
+
+/* 較矮的橫式螢幕（例：1024×768、1280×720、虛擬鍵盤彈出） */
+@media (max-height: 760px) {
+  :root {
+    --header-height: 56px;
+    --footer-height: 60px;
+  }
+
+  .app-main {
+    padding: 10px 18px;
+  }
+
+  .section-head {
+    margin-bottom: 8px;
+  }
+
+  .section-head h2 {
+    font-size: 1.28rem;
+  }
+
+  .welcome-hero {
+    padding: 18px 24px;
+  }
+
+  .hero-art {
+    max-height: 175px;
+  }
+
+  .welcome-form-panel {
+    padding: 16px 22px;
+  }
+
+  .field {
+    margin-bottom: 8px;
+  }
+
+  .level-card {
+    padding: 16px;
+  }
+}
+
+/* 標準平板寬度 4:3 (1024px) */
+@media (max-width: 1120px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .step-ribbon {
+    gap: 4px;
+  }
+
+  .step-connector {
+    width: 8px;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .target-layout {
+    grid-template-columns: 250px 1fr;
+  }
+
+  .word-options-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card-thumbs-grid {
+    gap: 8px;
+  }
+}
+
+/* 超寬桌機維持舒適閱讀寬度 */
+@media (min-width: 1480px) {
+  .app-main {
+    padding: 20px 42px;
+  }
+}
+
+/* 虛擬鍵盤開啟時，允許內部平滑捲動避免遮擋按鈕 */
+body.keyboard-open .app-main {
+  overflow-y: auto;
+}
+
+body.keyboard-open .welcome-form-panel {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
