@@ -1,7 +1,8 @@
 /**
  * 強制橫式操作與虛擬鍵盤防誤判偵測模組
- * - 直式觸控行動裝置/平板：顯示全螢幕橫式提醒，但不卸載畫面、不清除資料。
- * - 桌機大螢幕即使視窗暫時偏高（或平板開啟虛擬鍵盤導致視窗變矮）：避免誤判。
+ * 關鍵修正：部分 Android 平板與 Chromebook 的「出廠預設角度 0°」本身就是橫式，
+ * 因此改以實際可視寬高（innerWidth >= innerHeight）為最高準則：
+ * 只要畫面是橫的，絕對不顯示直式遮罩！
  */
 export function initOrientationGuard() {
   const overlay = document.getElementById('orientationLock');
@@ -25,43 +26,29 @@ export function initOrientationGuard() {
   }
 
   function evaluate() {
-    const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    const screenAngle = (screen.orientation && typeof screen.orientation.angle === 'number')
-      ? screen.orientation.angle
-      : null;
-    const orientationType = (screen.orientation && screen.orientation.type) ? screen.orientation.type : '';
+    // 優先使用 window.innerWidth / innerHeight，避免雙指縮放或鍵盤導致 visualViewport 失真
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const vpH = window.visualViewport ? window.visualViewport.height : h;
 
     const touch = isTouchLikeDevice();
     const focused = isInputFocused();
 
-    // 偵測虛擬鍵盤是否開啟（焦點在輸入框，且視窗高度顯著小於橫式基準）
-    const keyboardLikelyOpen = focused && touch && h < baselineLandscapeHeight * 0.82;
+    // 偵測虛擬鍵盤是否開啟（焦點在輸入框，且可視高度明顯縮小）
+    const keyboardLikelyOpen = focused && touch && vpH < baselineLandscapeHeight * 0.82;
     document.body.classList.toggle('keyboard-open', keyboardLikelyOpen);
 
-    if (w > h && !keyboardLikelyOpen) {
+    if (w >= h && !keyboardLikelyOpen) {
       baselineLandscapeHeight = Math.max(h, baselineLandscapeHeight * 0.9);
     }
 
-    // 若鍵盤彈起造成寬高比反轉，但 Screen Orientation API 仍回報 landscape，則不得誤鎖
-    const apiSaysLandscape = orientationType.startsWith('landscape') || screenAngle === 90 || screenAngle === 270;
-    const apiSaysPortrait = orientationType.startsWith('portrait') || (screenAngle === 0 || screenAngle === 180);
-
+    // 唯一可靠判斷：觸控裝置 + 實際畫面高度大於寬度 + 不是鍵盤造成
     let shouldBlock = false;
-    if (touch) {
-      if (keyboardLikelyOpen && apiSaysLandscape) {
-        shouldBlock = false;
-      } else if (keyboardLikelyOpen && h < w * 1.15) {
-        shouldBlock = false;
-      } else if (apiSaysPortrait) {
-        shouldBlock = true;
-      } else {
-        shouldBlock = h > w && Math.min(w, h) <= 1024;
-      }
+    if (touch && !keyboardLikelyOpen && h > w * 1.05 && Math.min(w, h) <= 1024) {
+      shouldBlock = true;
     }
 
     overlay.classList.toggle('is-visible', shouldBlock);
-    document.body.setAttribute('aria-hidden', shouldBlock ? 'false' : 'false');
     const appShell = document.getElementById('appShell');
     if (appShell) {
       appShell.style.visibility = shouldBlock ? 'hidden' : 'visible';
@@ -71,18 +58,16 @@ export function initOrientationGuard() {
     }
   }
 
-  // 嘗試鎖定橫式（多數瀏覽器可能忽略或需全螢幕，失敗不報錯，由遮罩可靠接手）
-  if (screen.orientation && typeof screen.orientation.lock === 'function') {
-    screen.orientation.lock('landscape').catch(() => {});
-  }
-
   window.addEventListener('resize', evaluate, { passive: true });
-  window.addEventListener('orientationchange', () => setTimeout(evaluate, 120), { passive: true });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(evaluate, 120);
+    setTimeout(evaluate, 350);
+  }, { passive: true });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', evaluate, { passive: true });
   }
   document.addEventListener('focusin', () => setTimeout(evaluate, 80));
-  document.addEventListener('focusout', () => setTimeout(evaluate, 160));
+  document.addEventListener('focusout', () => setTimeout(evaluate, 180));
 
   evaluate();
 }
