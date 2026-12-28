@@ -94,12 +94,14 @@ export async function submitCardFlow({ state, fullCardText, imageDataUrl, onProg
     // 檢查 Base64 大小
     const approxBytes = Math.ceil((imageDataUrl.length * 3) / 4);
     if (approxBytes > APP_CONFIG.MAX_IMAGE_BYTES) {
+      const mb = (approxBytes / (1024 * 1024)).toFixed(1);
+      const limitMb = (APP_CONFIG.MAX_IMAGE_BYTES / (1024 * 1024)).toFixed(0);
       return {
         ok: false,
         submissionId,
         storageStatus: 'FAILED',
         mailStatus: 'IDLE',
-        message: '賀卡圖片檔案過大，請重新產生或更換背景。'
+        message: `賀卡圖片檔案過大（${mb} MB，上限 ${limitMb} MB），請重新產生或更換背景。`
       };
     }
 

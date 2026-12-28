@@ -24,7 +24,7 @@ export const APP_CONFIG = {
   // 學號固定為 6 位純數字（laps 為固定前綴）
   STUDENT_ID_MIN_LEN: 6,
   STUDENT_ID_MAX_LEN: 6,
-  MAX_IMAGE_BYTES: 8 * 1024 * 1024, // 8 MB Base64 上限保護
+  MAX_IMAGE_BYTES: 8 * 1024 * 1024, // 8 MB Base64 上限保護（支援高細節 1600×1200 PNG）
   CARD_EXPORT_WIDTH: 1600,
   CARD_EXPORT_HEIGHT: 1200,
   REQUEST_TIMEOUT_MS: 25000,

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
       <defs>
         
   <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
@@ -17,7 +17,6 @@
       </defs>
       <rect width="1600" height="1200" fill="url(#redGlow)"/>
       <rect width="1600" height="1200" fill="url(#lattice)"/>
-      <rect width="1600" height="1200" filter="url(#paperNoise)" fill="transparent"/>
       <!-- Warm Xuan paper inset safe zone -->
       <rect x="88" y="102" width="905" height="996" rx="10" fill="#F7EFDF" fill-opacity="0.96" stroke="#D1AA62" stroke-width="4"/>
       <rect x="104" y="118" width="873" height="964" rx="6" fill="none" stroke="#D1AA62" stroke-width="1.5" opacity="0.65"/>
