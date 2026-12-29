@@ -21,6 +21,17 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/card-editor.css" />
   <link rel="stylesheet" href="./css/responsive.css?v=3" />
+  <style>
+    /* 在較寬或較矮的螢幕，保留 4:3 賀卡上下邊框與題字。 */
+    .card-stage-frame { min-height: 0; }
+    .card-stage-frame img, #previewCanvas, #cardThumbsGrid img {
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+    #cardThumbsGrid .thumb-btn { min-width: 0; }
+    #cardThumbsGrid img { height: auto; }
+  </style>
 </head>
 <body>
   <!-- 強制橫式操作全螢幕遮罩 -->
@@ -125,11 +136,11 @@
         <div class="cards-layout">
           <div class="card-stage">
             <div class="card-stage-frame">
-              <img id="stageCardImg" src="./assets/cards/backgrounds/card-01.svg" alt="已選擇的賀卡背景預覽" />
+              <img id="stageCardImg" alt="已選擇的賀卡背景預覽" />
             </div>
             <div class="card-stage-caption">
               <strong id="stageCardName" style="font-family:var(--font-serif); font-size:1.18rem; color:var(--color-palace-red-dark);">三羊開泰</strong>
-              <span id="stageCardSub" class="section-desc">經典紅金剪紙風</span>
+              <span id="stageCardSub" class="section-desc">瑞羊迎春</span>
             </div>
           </div>
           <div class="card-thumbs-grid scroll-area" id="cardThumbsGrid" role="listbox" aria-label="賀卡背景清單"></div>
@@ -185,7 +196,7 @@
             </div>
             <div class="editor-card-wrapper">
               <div class="live-card" id="liveCard">
-                <img class="live-card-bg" id="liveCardBg" src="./assets/cards/backgrounds/card-01.svg" alt="賀卡背景" />
+                <img class="live-card-bg" id="liveCardBg" alt="賀卡背景" />
                 <div class="live-card-safe" id="liveCardSafe"></div>
                 <div class="live-signature" id="liveSignature"></div>
                 <div class="live-date" id="liveDate"></div>
@@ -309,6 +320,6 @@
   <!-- 通知訊息 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3"></script>
+  <script type="module" src="./js/app.js?v=20261229-cards-v2-1"></script>
 </body>
 </html>
