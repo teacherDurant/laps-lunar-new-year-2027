@@ -56,8 +56,22 @@ let runtimeConfig = {
   studentIdMaxLen: APP_CONFIG.STUDENT_ID_MAX_LEN
 };
 
+// 六張電繪班作品以卡號配對，保留 GAS 的排序、文字安全區及字型設定。
+const cardThemes = new Map([
+  ['card-01', '瑞羊迎春'], ['card-02', '剪紙納福'],
+  ['card-03', '翡翠呈祥'], ['card-04', '春日花語'],
+  ['card-05', '萬家燈火'], ['card-06', '金羊聚寶']
+]);
+
+function resolveCardArt(card) {
+  const key = String(card.cardId).trim().toLowerCase();
+  if (!cardThemes.has(key)) return card;
+  const backgroundUrl = `./assets/cards/backgrounds/${key}.svg?v=20261229-cards-v2-1`;
+  return { ...card, backgroundUrl, thumbnailUrl: backgroundUrl, subtitle: cardThemes.get(key) };
+}
+
 let dataStore = {
-  cards: DEMO_CARDS,
+  cards: DEMO_CARDS.map(resolveCardArt),
   templates: DEMO_TEMPLATES,
   wordBank: FULL_APPROVED_WORDS,
   surnames: DEMO_SURNAMES,
@@ -218,16 +232,20 @@ function renderStepRibbon(activeStep) {
 }
 
 function renderStep2Cards() {
-  const st = getState();
   const grid = document.getElementById('cardThumbsGrid');
   const stageImg = document.getElementById('stageCardImg');
   const stageName = document.getElementById('stageCardName');
   const stageSub = document.getElementById('stageCardSub');
 
+  function showCard(card) {
+    stageImg.alt = card.cardName;
+    stageImg.src = card.backgroundUrl;
+    stageName.textContent = card.cardName;
+    stageSub.textContent = card.subtitle || '';
+  }
+
   const currentCard = getSelectedCard();
-  stageImg.src = currentCard.backgroundUrl;
-  stageName.textContent = currentCard.cardName;
-  stageSub.textContent = currentCard.subtitle || '';
+  showCard(currentCard);
 
   grid.innerHTML = '';
   dataStore.cards.forEach((card) => {
@@ -238,9 +256,9 @@ function renderStep2Cards() {
     btn.setAttribute('aria-selected', String(card.cardId === currentCard.cardId));
 
     const img = document.createElement('img');
-    img.src = card.thumbnailUrl || card.backgroundUrl;
-    img.alt = card.cardName;
     img.loading = 'lazy';
+    img.src = card.backgroundUrl;
+    img.alt = card.cardName;
     btn.appendChild(img);
 
     const t = document.createElement('div');
@@ -255,7 +273,11 @@ function renderStep2Cards() {
 
     btn.addEventListener('click', () => {
       updateState({ cardId: card.cardId });
-      renderStep2Cards();
+      for (const option of grid.children) {
+        option.classList.toggle('is-selected', option === btn);
+        option.setAttribute('aria-selected', String(option === btn));
+      }
+      showCard(card);
     });
     grid.appendChild(btn);
   });
@@ -652,7 +674,9 @@ async function loadRemoteDataIfConfigured() {
         document.getElementById('brandSiteName').textContent = cfgRes.data.siteName;
       }
     }
-    if (cardsRes.ok && Array.isArray(cardsRes.data) && cardsRes.data.length) dataStore.cards = cardsRes.data;
+    if (cardsRes.ok && Array.isArray(cardsRes.data) && cardsRes.data.length) {
+      dataStore.cards = cardsRes.data.map(resolveCardArt);
+    }
     if (surRes.ok && Array.isArray(surRes.data) && surRes.data.length) dataStore.surnames = surRes.data;
     if (tplRes.ok && Array.isArray(tplRes.data) && tplRes.data.length) dataStore.templates = tplRes.data;
     if (bankRes.ok && Array.isArray(bankRes.data) && bankRes.data.length) dataStore.wordBank = bankRes.data;
