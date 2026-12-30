@@ -70,8 +70,67 @@ function resolveCardArt(card) {
   return { ...card, backgroundUrl, thumbnailUrl: backgroundUrl, subtitle: cardThemes.get(key) };
 }
 
+// V3 採同一文字版型、多個畫面。cardId 沿用已啟用的 CARDS 版型，
+// artId 供前端區別作品。在 CARDS 有專屬編號時優先使用該筆設定。
+const extraArt = [
+  [
+    "card-07",
+    "card-01",
+    "瑞羊獻福",
+    "翠玉紅包與銅錢羊"
+  ],
+  [
+    "card-08",
+    "card-02",
+    "福滿乾坤",
+    "朱紅福袋與金扇"
+  ],
+  [
+    "card-09",
+    "card-03",
+    "花開迎春",
+    "粉梅樹下的小夥伴"
+  ],
+  [
+    "card-10",
+    "card-04",
+    "美夢成真",
+    "月光下的飛羊夢"
+  ],
+  [
+    "card-11",
+    "card-05",
+    "喜氣洋洋",
+    "春燈與元寶小黑羊"
+  ],
+  [
+    "card-12",
+    "card-06",
+    "金玉滿堂",
+    "雙元寶與金幣"
+  ]
+];
+const artVersion = '20261230-v3-1';
+function buildCards(rows) {
+  const items = rows.map(resolveCardArt);
+  const byId = new Map(items.map(c => [String(c.cardId).trim().toLowerCase(), c]));
+  for (const [artId, parentId, cardName, subtitle] of extraArt) {
+    const existing = byId.get(artId);
+    const parent = existing || byId.get(parentId);
+    if (!parent) continue;
+    const art = {
+      ...parent, artId, cardName, subtitle,
+      backgroundUrl: `./assets/cards/backgrounds/${artId}.svg?v=${artVersion}`,
+      thumbnailUrl: `./assets/cards/thumbnails/${artId}.svg?v=${artVersion}`
+    };
+    if (existing) items[items.indexOf(existing)] = art;
+    else items.push(art);
+  }
+  return items;
+}
+
 let dataStore = {
-  cards: DEMO_CARDS.map(resolveCardArt),
+  cards: buildCards(DEMO_CARDS),
   templates: DEMO_TEMPLATES,
   wordBank: FULL_APPROVED_WORDS,
   surnames: DEMO_SURNAMES,
@@ -106,7 +165,9 @@ function showModal(contentBuilder) {
 
 function getSelectedCard() {
   const st = getState();
-  return dataStore.cards.find((c) => c.cardId === st.cardId) || dataStore.cards[0];
+  const selected = dataStore.cards.find(c => (c.artId || c.cardId) === (st.artId || st.cardId))
+    || dataStore.cards.find(c => c.cardId === st.cardId) || dataStore.cards[0];
+  return selected;
 }
 
 function getAvailableTemplates() {
@@ -245,19 +306,24 @@ function renderStep2Cards() {
   }
 
   const currentCard = getSelectedCard();
+  updateState({ cardId: currentCard.cardId, artId: currentCard.artId || '' });
   showCard(currentCard);
 
   grid.innerHTML = '';
   dataStore.cards.forEach((card) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `thumb-btn ${card.cardId === currentCard.cardId ? 'is-selected' : ''}`;
+    btn.className = `thumb-btn ${card === currentCard ? 'is-selected' : ''}`;
     btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', String(card.cardId === currentCard.cardId));
+    btn.setAttribute('aria-selected', String(card === currentCard));
 
     const img = document.createElement('img');
     img.loading = 'lazy';
-    img.src = card.backgroundUrl;
+    // 新縮圖從同號背景直接縮製。若安裝時少傳縮圖，改讀正式背景。
+    if (card.artId) {
+      img.addEventListener('error', () => { img.src = card.backgroundUrl; }, { once: true });
+    }
+    img.src = card.artId ? card.thumbnailUrl : card.backgroundUrl;
     img.alt = card.cardName;
     btn.appendChild(img);
 
@@ -272,7 +338,7 @@ function renderStep2Cards() {
     btn.appendChild(s);
 
     btn.addEventListener('click', () => {
-      updateState({ cardId: card.cardId });
+      updateState({ cardId: card.cardId, artId: card.artId || '' });
       for (const option of grid.children) {
         option.classList.toggle('is-selected', option === btn);
         option.setAttribute('aria-selected', String(option === btn));
@@ -675,7 +741,7 @@ async function loadRemoteDataIfConfigured() {
       }
     }
     if (cardsRes.ok && Array.isArray(cardsRes.data) && cardsRes.data.length) {
-      dataStore.cards = cardsRes.data.map(resolveCardArt);
+      dataStore.cards = buildCards(cardsRes.data);
     }
     if (surRes.ok && Array.isArray(surRes.data) && surRes.data.length) dataStore.surnames = surRes.data;
     if (tplRes.ok && Array.isArray(tplRes.data) && tplRes.data.length) dataStore.templates = tplRes.data;
